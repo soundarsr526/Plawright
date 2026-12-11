@@ -1,0 +1,7 @@
+[  -11321ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://eventhub.rahulshettyacademy.com/favicon.ico:0
+[  -11318ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://eventhub.rahulshettyacademy.com/login:0
+[  -10837ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) @ https://eventhub.rahulshettyacademy.com/register:0
+[  -10836ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ https://eventhub.rahulshettyacademy.com/register:0
+[  -10151ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ https://api.eventhub.rahulshettyacademy.com/api/auth/register:0
+[     621ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ https://api.eventhub.rahulshettyacademy.com/api/auth/register:0
+[   85198ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ https://api.eventhub.rahulshettyacademy.com/api/auth/register:0
