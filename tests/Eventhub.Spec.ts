@@ -1,20 +1,45 @@
 import { expect, test } from "../Pages/LoginPage";
 
-test("print all event titles", async ({ page, Loginpage }) => {
+test("Order one event and Cancel", async ({ page, Loginpage }) => {
   await Loginpage.Email.fill("soundarsr526@gmail.com");
   await Loginpage.Password.fill("Soundarsr526@");
   await Loginpage.Signin.click();
+  await expect(page).toHaveURL(/\/$/);
 
-  await expect(page).not.toHaveURL(/login/i);
+  await page.getByTestId("nav-events").click();
 
-const eventTitles = page
-  .getByTestId('event-card')
-  .getByRole('heading', { level: 3 });
+  const titles = page.getByTestId("event-card");
+  await expect(titles.first()).toBeVisible();
+  console.log(await titles.getByRole("heading").allTextContents());
 
-// await expect(eventTitles.first()).toBeVisible();
+  await titles.filter({hasText: "Hollywood Monsoon Night — Los Angeles" }).getByRole("link", {name: "Book Now"}).click();
 
-const titles = await eventTitles.allTextContents();
-for (const title of titles) {
-  console.log(title);
-}
+  await page.getByPlaceholder("Your full name").fill("Soundarrajan");
+  await page.locator("#customer-email").fill("soundarsr526@gmail.com");
+  await page.getByPlaceholder("+91 98765 43210").fill("9080034954");
+  await page.getByText("Confirm Booking").click();
+  const ordered = page.getByText("Booking Confirmed! 🎉");
+  console.log(ordered);
+
+  await page.getByRole("button", { name: "View My Bookings" }).click();
+  await page.getByRole("button", { name: "View Details" }).first().click();
+
+  const bookingid = page.getByText("Booking ID").locator("+span");
+  await expect(bookingid).toHaveText(/^#\d+$/);
+  console.log(await bookingid.innerText());
+
+  await page.getByRole("button", { name: "Cancel Booking" }).click();
+  await page.getByRole("button", { name: "Yes, cancel it" }).click();
+
+  const cancelled = page.getByText("Booking cancelled successfully");
+  await expect(cancelled).toBeVisible();
+  console.log(await cancelled.allInnerTexts());
+
+
+
+
+
+  await page.waitForTimeout(2000);
+ 
+
 });
