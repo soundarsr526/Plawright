@@ -2,3 +2,10 @@
 cd /d C:\Users\balaj\Downloads
 java -jar jenkins.war --httpPort=8080
 pause
+-------------------------------
+git checkout main
+git checkout -b sr4-fixes
+git status
+git add
+git commit -m "sr4 commit"
+git push origin sr4-fixes
