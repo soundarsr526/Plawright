@@ -9,3 +9,10 @@ git status
 git add
 git commit -m "sr4 commit"
 git push origin sr4-fixes
+
+------------------------------------
+
+git status
+git add tests/Eventhub.Spec.ts
+git commit -m "Add event booking and cancellation test"
+git push -u origin HEAD
