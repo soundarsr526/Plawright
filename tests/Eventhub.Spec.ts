@@ -7,6 +7,7 @@ test("Order one event and Cancel", async ({ page, Loginpage }) => {
   await expect(page).toHaveURL(/\/$/);
 
   await page.getByTestId("nav-events").click();
+  await expect(page).toHaveURL(/\/events/);
 
   const titles = page.getByTestId("event-card");
   await expect(titles.first()).toBeVisible();
@@ -23,6 +24,7 @@ test("Order one event and Cancel", async ({ page, Loginpage }) => {
 
   await page.getByRole("button", { name: "View My Bookings" }).click();
   await page.getByRole("button", { name: "View Details" }).first().click();
+  await expect(page).toHaveURL(/\/bookings/);
 
   const bookingid = page.getByText("Booking ID").locator("+span");
   await expect(bookingid).toHaveText(/^#\d+$/);
@@ -34,8 +36,10 @@ test("Order one event and Cancel", async ({ page, Loginpage }) => {
   const cancelled = page.getByText("Booking cancelled successfully");
   await expect(cancelled).toBeVisible();
   console.log(await cancelled.allInnerTexts());
-
-
+  await expect(page).toHaveURL(/\/bookings/);
+  
+  await page.getByText("Home").click();
+  await expect(page).toHaveURL(/\/$/);
 
 
 
